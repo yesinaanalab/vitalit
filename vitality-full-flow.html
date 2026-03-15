@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitality — Full Plan Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --brand:#6C5CE7;
+  --brand-mid:#8B7FF0;
+  --brand-light:#EEEAFD;
+  --brand-soft:#F5F3FF;
+  --grad:linear-gradient(140deg,#6C5CE7 0%,#9D8DF5 100%);
+
+  --c-workout:#6C5CE7;
+  --c-yoga:#E17055;
+  --c-faceyoga:#FD79A8;
+  --c-brain:#00B894;
+  --c-meditation:#74B9FF;
+
+  --bg:#F8F7FF;
+  --surface:#fff;
+  --border:#E4E1F7;
+  --ink:#1a1730;
+  --ink-2:#4a4568;
+  --ink-3:#8a85a8;
+  --ink-4:#bbb8d0;
+
+  --sans:'Nunito',sans-serif;
+  --serif:'Playfair Display',serif;
+  --r-xl:38px;--r-lg:20px;--r-md:14px;--r-sm:10px;
+}
+
+body{
+  background:#0d0c18;
+  min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:40px 20px 80px;
+  font-family:var(--sans);
+  background-image:
+    radial-gradient(ellipse at 20% 50%,rgba(108,92,231,.18) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 20%,rgba(157,141,245,.08) 0%,transparent 50%);
+}
+
+/* ── phone ── */
+.phone{
+  width:390px;height:844px;
+  background:var(--bg);
+  border-radius:var(--r-xl);
+  overflow:hidden;position:relative;
+  border:1.5px solid rgba(255,255,255,.07);
+  box-shadow:0 0 0 8px rgba(0,0,0,.55),0 48px 80px rgba(0,0,0,.7);
+  flex-shrink:0;
+}
+
+/* status bar */
+.sb{
+  position:absolute;top:0;left:0;right:0;z-index:300;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 26px 0;
+  font-size:12px;font-weight:700;pointer-events:none;
+}
+.sb.light{color:#fff}
+.sb.dark{color:var(--ink-2)}
+
+/* ── screen system ── */
+.screen{
+  position:absolute;inset:0;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1);
+  transform:translateX(28px);
+  background:var(--bg);
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.screen.out{opacity:0;transform:translateX(-28px)}
+.screen.from-right{transform:translateX(28px)}
+
+/* ════════════════════════════════
+   S0 — DASHBOARD
+════════════════════════════════ */
+.hero{
+  background:var(--grad);
+  min-height:268px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:54px 24px 24px;
+}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-20px;width:160px;height:160px;background:rgba(0,0,0,.07);border-radius:50%}
+
+.topbar{
+  position:absolute;top:46px;left:20px;right:20px;
+  display:flex;align-items:center;justify-content:space-between;z-index:5;
+}
+.topbar-logo{width:30px;height:30px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.topbar-badge{background:rgba(255,255,255,.18);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;color:rgba(255,255,255,.92)}
+.topbar-av{width:30px;height:30px;background:rgba(255,255,255,.25);border-radius:50%;border:2px solid rgba(255,255,255,.5);font-size:13px;display:flex;align-items:center;justify-content:center}
+
+.hero-title{font-family:var(--serif);font-size:25px;font-weight:600;color:#fff;margin-bottom:4px;position:relative;z-index:2}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:16px;position:relative;z-index:2}
+.hero-cta{display:inline-flex;align-items:center;background:#fff;border-radius:24px;padding:11px 20px;font-size:13px;font-weight:700;color:var(--brand);border:none;cursor:pointer;align-self:flex-start;position:relative;z-index:2;transition:transform .15s}
+.hero-cta:active{transform:scale(.96)}
+
+/* dash sections */
+.dash-body{padding:16px 16px 120px}
+
+.ec{border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;position:relative;height:96px;cursor:pointer;display:flex;align-items:flex-end;padding:14px 16px;transition:transform .15s}
+.ec:active{transform:scale(.98)}
+.ec-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,transparent 70%)}
+.ec-title{font-family:var(--serif);font-size:18px;font-weight:600;color:#fff;position:relative;z-index:2;margin-bottom:5px}
+.ec-chip{position:relative;z-index:2;display:inline-flex;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.chip-dark{background:rgba(0,0,0,.55);color:#fff}
+.chip-purple{background:var(--brand);color:#fff}
+.ec-em{position:absolute;right:12px;bottom:8px;font-size:56px;opacity:.45;line-height:1}
+
+.sh{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.sh-title{font-size:15px;font-weight:700;color:var(--ink)}
+.sh-link{font-size:12px;font-weight:700;color:var(--brand);cursor:pointer}
+
+.hscr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hscr::-webkit-scrollbar{display:none}
+
+.meal-card{flex-shrink:0;width:148px;border-radius:var(--r-md);overflow:hidden;background:var(--surface);box-shadow:0 1px 5px rgba(0,0,0,.07);cursor:pointer}
+.meal-img{height:88px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.meal-name{padding:8px 10px;font-size:11px;font-weight:600;color:var(--ink-2)}
+
+.mini-card{flex-shrink:0;width:98px;cursor:pointer}
+.mini-thumb{height:78px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:28px}
+.mini-label{font-size:11px;font-weight:600;color:var(--ink-2);margin-top:5px;text-align:center}
+
+/* nav bar */
+.nav{
+  position:absolute;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 0 28px;
+}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 12px;border-radius:10px;transition:transform .15s}
+.ni:active{transform:scale(.9)}
+.ni-icon{font-size:20px;line-height:1}
+.ni-label{font-size:10px;font-weight:600;color:var(--ink-4)}
+.ni.active .ni-label{color:var(--brand)}
+
+/* ★ PLUS BUTTON */
+.plus-btn{
+  width:54px;height:54px;
+  background:var(--brand);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:-22px;
+  box-shadow:0 4px 18px rgba(108,92,231,.45);
+  cursor:pointer;transition:transform .2s,box-shadow .2s;
+  border:none;flex-shrink:0;
+}
+.plus-btn:active{transform:scale(.92)}
+.plus-icon{width:22px;height:22px;transition:transform .3s}
+
+/* ════════════════════════════════
+   S1 — PLAN BUILDER
+   Full screen — opened by + 
+════════════════════════════════ */
+#s-plan{background:var(--bg)}
+
+.plan-header{
+  background:var(--grad);
+  padding:52px 22px 22px;
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.plan-header::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:rgba(255,255,255,.06);border-radius:50%}
+
+.back-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;position:relative;z-index:2;cursor:pointer}
+.back-arrow{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;backdrop-filter:blur(8px)}
+.back-label{font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
+
+.plan-title{font-family:var(--serif);font-size:26px;font-weight:600;color:#fff;margin-bottom:3px;position:relative;z-index:2}
+.plan-sub{font-size:12px;color:rgba(255,255,255,.7);position:relative;z-index:2}
+
+/* Week strip inside plan */
+.week-strip{
+  background:var(--surface);
+  margin:0;
+  padding:16px 16px 0;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  position:sticky;top:0;z-index:50;
+}
+.ws-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 2px;border-radius:10px;transition:background .15s}
+.wd:active{background:var(--brand-light)}
+.wd-lbl{font-size:9px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.04em}
+.wd.today .wd-lbl{color:var(--brand)}
+.wd-circ{width:32px;height:32px;border-radius:50%;background:var(--bg);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s}
+.wd.today .wd-circ{border:2.5px solid var(--brand);background:var(--brand-light)}
+.wd.is-done .wd-circ{background:var(--brand);border-color:var(--brand);color:#fff;font-size:12px}
+.wd.selected .wd-circ{box-shadow:0 0 0 3px rgba(108,92,231,.25)}
+.wd-dots{display:flex;gap:2px;min-height:5px;align-items:center;margin-bottom:4px}
+.wd-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+
+/* day activity list */
+.plan-body{padding:0 16px 120px}
+
+.day-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--ink-3);padding:16px 0 10px;
+}
+
+.act-row{
+  background:var(--surface);border-radius:var(--r-md);
+  padding:12px 14px;display:flex;align-items:center;gap:12px;
+  margin-bottom:9px;border-left:3.5px solid transparent;
+  cursor:pointer;transition:transform .15s;
+}
+.act-row:active{transform:scale(.98)}
+.act-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.act-info{flex:1}
+.act-name{font-size:13px;font-weight:700;color:var(--ink)}
+.act-meta{font-size:11px;color:var(--ink-3);margin-top:2px}
+.act-start{background:var(--brand);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:9px;border:none;cursor:pointer;flex-shrink:0;transition:transform .15s}
+.act-start:active{transform:scale(.94)}
+.act-done{background:#00B894;color:#fff;font-size:10px;font-weight:700;padding:5px 10px;border-radius:9px;flex-shrink:0}
+.act-del{width:26px;height:26px;border-radius:50%;background:#FFE9E9;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:#E17055;flex-shrink:0}
+.act-del:active{background:#FFCFCF}
+
+.rest-tile{background:var(--bg);border:1.5px dashed var(--border);border-radius:var(--r-md);padding:18px;text-align:center;margin-bottom:9px}
+
+/* ★ ADD ACTIVITY button */
+.add-act-btn{
+  width:100%;background:var(--brand-light);
+  border:2px dashed rgba(108,92,231,.35);border-radius:var(--r-md);
+  padding:13px;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:13px;font-weight:700;color:var(--brand);
+  cursor:pointer;transition:all .15s;margin-bottom:20px;
+}
+.add-act-btn:active{background:#e0dafa;transform:scale(.98)}
+
+/* week summary bars */
+.week-bars{background:var(--surface);border-radius:var(--r-md);padding:14px;margin-bottom:16px}
+.wb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:12px}
+.wb-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:flex-end;height:46px;margin-bottom:6px}
+.wb-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.wb-bar{width:100%;border-radius:3px 3px 0 0;background:var(--brand-light);transition:height .4s;min-height:4px}
+.wb-bar.done{background:var(--brand)}
+.wb-bar.today{background:var(--brand-mid)}
+.wb-dl{font-size:9px;font-weight:700;color:var(--ink-4);text-transform:uppercase}
+.wb-col.today .wb-dl{color:var(--brand)}
+.wb-stats{display:flex;gap:8px;margin-top:10px}
+.wb-stat{flex:1;text-align:center;background:var(--bg);border-radius:10px;padding:8px 4px}
+.wb-sv{font-size:16px;font-weight:700;color:var(--brand);font-family:var(--serif)}
+.wb-sl{font-size:9px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-top:1px}
+
+/* ════════════════════════════════
+   S2 — BROWSE & SEARCH
+   Full screen content library
+════════════════════════════════ */
+#s-browse{background:var(--bg)}
+
+.browse-header{
+  background:var(--surface);
+  padding:52px 20px 0;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+
+.browse-title-row{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:14px;
+}
+.browse-title{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink)}
+
+/* search bar */
+.search-wrap{position:relative;margin-bottom:0}
+.search-input{
+  width:100%;padding:11px 14px 11px 40px;
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:12px;font-family:var(--sans);font-size:14px;
+  color:var(--ink);outline:none;transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--brand)}
+.search-input::placeholder{color:var(--ink-4)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;cursor:pointer;color:var(--ink-4);display:none}
+
+/* category pills */
+.cat-pills{
+  display:flex;gap:8px;padding:12px 0 12px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-pill{
+  flex-shrink:0;padding:7px 16px;border-radius:20px;
+  font-size:12px;font-weight:700;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.cat-pill:active{transform:scale(.95)}
+.cat-pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* browse body */
+.browse-body{padding:16px 16px 120px}
+
+/* category section header */
+.cat-sec-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:20px 0 12px;
+}
+.cat-sec-icon{font-size:18px;margin-right:6px}
+.cat-sec-title{font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center}
+.cat-sec-count{font-size:11px;font-weight:600;color:var(--ink-3);margin-left:6px}
+.cat-sec-all{font-size:12px;font-weight:700;color:var(--brand);cursor:pointer}
+
+/* content cards in browse */
+.content-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.content-row::-webkit-scrollbar{display:none}
+
+.c-card{
+  flex-shrink:0;width:150px;
+  background:var(--surface);border-radius:var(--r-md);
+  overflow:hidden;cursor:pointer;
+  box-shadow:0 1px 6px rgba(0,0,0,.07);
+  transition:transform .15s;
+}
+.c-card:active{transform:scale(.97)}
+.c-card-thumb{
+  height:100px;position:relative;
+  display:flex;align-items:flex-end;padding:8px;
+}
+.c-card-emoji{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:36px;line-height:1;opacity:.85}
+.c-card-badge{font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;color:#fff;position:relative;z-index:2}
+.c-card-body{padding:8px 10px 10px}
+.c-card-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.c-card-meta{font-size:10px;color:var(--ink-3)}
+.c-card-add{
+  width:100%;margin-top:6px;padding:6px;
+  background:var(--brand-light);border:none;border-radius:8px;
+  font-size:11px;font-weight:700;color:var(--brand);
+  cursor:pointer;transition:all .15s;font-family:var(--sans);
+}
+.c-card-add:active{background:#ddd8fa;transform:scale(.97)}
+
+/* full-width list cards (when searching) */
+.list-card{
+  background:var(--surface);border-radius:var(--r-md);
+  padding:12px;display:flex;align-items:center;gap:12px;
+  margin-bottom:8px;cursor:pointer;transition:transform .15s;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);
+}
+.list-card:active{transform:scale(.98)}
+.list-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.list-info{flex:1}
+.list-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.list-meta{font-size:11px;color:var(--ink-3)}
+.list-add{background:var(--brand-light);color:var(--brand);font-size:11px;font-weight:700;border:none;border-radius:9px;padding:6px 12px;cursor:pointer;font-family:var(--sans);flex-shrink:0}
+.list-add:active{background:#ddd8fa}
+
+/* empty search */
+.search-empty{text-align:center;padding:48px 24px}
+.se-icon{font-size:48px;margin-bottom:12px}
+.se-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.se-sub{font-size:13px;color:var(--ink-3)}
+
+/* ════════════════════════════════
+   S3 — CONTENT DETAIL
+════════════════════════════════ */
+#s-detail{background:var(--surface)}
+
+.detail-hero{
+  height:260px;position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.detail-back{
+  position:absolute;top:52px;left:20px;
+  width:34px;height:34px;background:rgba(255,255,255,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;cursor:pointer;backdrop-filter:blur(8px);
+}
+.detail-emoji{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:80px;opacity:.35;line-height:1}
+.detail-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:6px;align-self:flex-start;backdrop-filter:blur(8px)}
+.detail-name{font-family:var(--serif);font-size:30px;font-weight:600;color:#fff;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.15)}
+
+.detail-body{padding:20px}
+.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.ds{background:var(--bg);border-radius:var(--r-sm);padding:12px;text-align:center}
+.ds-val{font-size:18px;font-weight:700;color:var(--ink);font-family:var(--serif)}
+.ds-lbl{font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+.detail-desc{font-size:13px;color:var(--ink-2);line-height:1.7;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+
+.detail-steps-title{font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:12px}
+.detail-step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.ds-num{width:26px;height:26px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--brand);flex-shrink:0;margin-top:2px}
+.ds-txt{font-size:13px;color:var(--ink-2);line-height:1.5;padding-top:4px}
+
+.detail-cta-bar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:14px 20px 36px;display:flex;flex-direction:column;gap:8px}
+.detail-cta{width:100%;padding:15px;background:var(--brand);color:#fff;font-family:var(--sans);font-size:14px;font-weight:700;border:none;border-radius:var(--r-md);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s}
+.detail-cta:active{transform:scale(.98)}
+.detail-save{width:100%;padding:12px;background:transparent;color:var(--ink-3);font-family:var(--sans);font-size:13px;border:none;cursor:pointer}
+
+/* ── toast ── */
+.toast{
+  position:absolute;bottom:86px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:#fff;
+  font-size:12px;font-weight:700;
+  padding:9px 18px;border-radius:22px;
+  white-space:nowrap;z-index:999;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:fadeUp .3s ease both}
+.au2{animation-delay:.06s}
+.au3{animation-delay:.12s}
+.au4{animation-delay:.18s}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<!-- status bar -->
+<div class="sb light" id="sb"><span>9:41</span><div style="display:flex;gap:5px;align-items:center;font-size:11px"><span>●●●</span><span>WiFi</span><span>🔋</span></div></div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════
+     S0 DASHBOARD
+══════════════════════════ -->
+<div class="screen active" id="s-dash">
+  <div class="hero">
+    <div class="topbar">
+      <div class="topbar-logo">✦</div>
+      <div class="topbar-badge">Upgrade within 7 Days</div>
+      <div class="topbar-av">👤</div>
+    </div>
+    <div class="hero-title">Welcome back Schellea!</div>
+    <div class="hero-sub">Are you ready for today's workout?</div>
+    <button class="hero-cta">I'm excited, let's get started! →</button>
+  </div>
+
+  <div class="dash-body">
+    <div class="ec au" style="background:linear-gradient(120deg,#ece8fd,#c9c0f8)"><div class="ec-ov"></div><div style="position:relative;z-index:2"><div class="ec-title">All workouts</div><span class="ec-chip chip-dark">Explore Workouts</span></div><span class="ec-em">🏋️</span></div>
+    <div class="ec au au2" style="background:linear-gradient(120deg,#fef0ec,#f8cfc4)"><div class="ec-ov"></div><div style="position:relative;z-index:2"><div class="ec-title">Community</div><span class="ec-chip chip-purple">Explore Community</span></div><span class="ec-em">👥</span></div>
+    <div class="ec au au3" style="background:linear-gradient(120deg,#edfaf6,#c3ede2)"><div class="ec-ov"></div><div style="position:relative;z-index:2"><div class="ec-title">Challenges</div><span class="ec-chip chip-dark">Explore Challenges</span></div><span class="ec-em">🏆</span></div>
+    <div class="ec au au3" style="background:linear-gradient(120deg,#fdf5e8,#f5ddb0)"><div class="ec-ov"></div><div style="position:relative;z-index:2"><div class="ec-title">Plan your week</div><span class="ec-chip chip-purple" onclick="goTo('s-plan','right')">Open Planner</span></div><span class="ec-em">📅</span></div>
+
+    <div class="sh au au4"><span class="sh-title">Today's Meals</span><span class="sh-link">View All</span></div>
+    <div class="hscr">
+      <div class="meal-card"><div class="meal-img" style="background:#e8f4e0">🥗</div><div class="meal-name">Muscle Building Meal Plan</div></div>
+      <div class="meal-card"><div class="meal-img" style="background:#fef3e0">🍱</div><div class="meal-name">Muscle Building Meal</div></div>
+      <div class="meal-card"><div class="meal-img" style="background:#e8f0fe">🥑</div><div class="meal-name">Green Energy Bowl</div></div>
+    </div>
+
+    <div class="sh" style="margin-top:18px"><span class="sh-title">Today's Meditation</span><span class="sh-link">View All</span></div>
+    <div class="hscr">
+      <div class="mini-card"><div class="mini-thumb" style="background:#EEF5FF">🌊</div><div class="mini-label">Relationship</div></div>
+      <div class="mini-card"><div class="mini-thumb" style="background:#E8FBF7">✨</div><div class="mini-label">Abundance</div></div>
+      <div class="mini-card"><div class="mini-thumb" style="background:#F2EDFC">🌙</div><div class="mini-label">Deep</div></div>
+      <div class="mini-card"><div class="mini-thumb" style="background:#FEF0F8">💆</div><div class="mini-label">Calm</div></div>
+    </div>
+
+    <div class="sh" style="margin-top:18px"><span class="sh-title">Today's Brain Game</span><span class="sh-link">View All</span></div>
+    <div class="hscr">
+      <div class="mini-card"><div class="mini-thumb" style="background:#EEEAFD">🃏</div><div class="mini-label">Flip Card</div></div>
+      <div class="mini-card"><div class="mini-thumb" style="background:#E0EDFC">🔵</div><div class="mini-label">Mastermind</div></div>
+      <div class="mini-card"><div class="mini-thumb" style="background:#FCE8F5">📝</div><div class="mini-label">Word</div></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
+  <div class="nav">
+    <div class="ni active"><span class="ni-icon">🏋️</span><span class="ni-label">Workout</span></div>
+    <div class="ni"><span class="ni-icon">🧘</span><span class="ni-label">Meditate</span></div>
+    <!-- ★ PLUS -->
+    <button class="plus-btn" id="plus-btn" onclick="goTo('s-plan','right')">
+      <svg class="plus-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+    <div class="ni"><span class="ni-icon">🥗</span><span class="ni-label">Meals</span></div>
+    <div class="ni"><span class="ni-icon">🎮</span><span class="ni-label">Game</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     S1 PLAN BUILDER
+══════════════════════════ -->
+<div class="screen" id="s-plan">
+  <!-- header -->
+  <div class="plan-header">
+    <div class="back-row" onclick="goBack()">
+      <div class="back-arrow">←</div>
+      <span class="back-label">Back</span>
+    </div>
+    <div class="plan-title">My Week</div>
+    <div class="plan-sub">Customise your weekly activities</div>
+  </div>
+
+  <!-- sticky week strip -->
+  <div class="week-strip">
+    <div class="ws-days" id="ws-days">
+      <div class="wd is-done" onclick="switchDay(0,this)"><div class="wd-lbl">M</div><div class="wd-circ">✓</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-workout)"></div><div class="wd-dot" style="background:var(--c-meditation)"></div></div></div>
+      <div class="wd is-done" onclick="switchDay(1,this)"><div class="wd-lbl">T</div><div class="wd-circ">✓</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-yoga)"></div></div></div>
+      <div class="wd today selected" id="wd-2" onclick="switchDay(2,this)"><div class="wd-lbl">W</div><div class="wd-circ">🏃</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-workout)"></div><div class="wd-dot" style="background:var(--c-faceyoga)"></div><div class="wd-dot" style="background:var(--c-brain)"></div></div></div>
+      <div class="wd" onclick="switchDay(3,this)"><div class="wd-lbl">T</div><div class="wd-circ">🧘</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-yoga)"></div><div class="wd-dot" style="background:var(--c-meditation)"></div></div></div>
+      <div class="wd" onclick="switchDay(4,this)"><div class="wd-lbl">F</div><div class="wd-circ">💪</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-workout)"></div></div></div>
+      <div class="wd" onclick="switchDay(5,this)"><div class="wd-lbl">S</div><div class="wd-circ">😴</div><div class="wd-dots"></div></div>
+      <div class="wd" onclick="switchDay(6,this)"><div class="wd-lbl">S</div><div class="wd-circ">🧠</div><div class="wd-dots"><div class="wd-dot" style="background:var(--c-brain)"></div><div class="wd-dot" style="background:var(--c-faceyoga)"></div></div></div>
+    </div>
+  </div>
+
+  <!-- day content -->
+  <div class="plan-body" id="plan-body">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="nav">
+    <div class="ni" onclick="goBack()"><span class="ni-icon">🏠</span><span class="ni-label">Home</span></div>
+    <div class="ni"><span class="ni-icon">🧘</span><span class="ni-label">Meditate</span></div>
+    <button class="plus-btn" onclick="goTo('s-browse','right')">
+      <svg class="plus-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+    <div class="ni"><span class="ni-icon">🥗</span><span class="ni-label">Meals</span></div>
+    <div class="ni"><span class="ni-icon">🎮</span><span class="ni-label">Game</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     S2 BROWSE & SEARCH
+══════════════════════════ -->
+<div class="screen" id="s-browse">
+  <div class="browse-header">
+    <div class="browse-title-row">
+      <div class="back-arrow" style="background:var(--bg);color:var(--ink-2);cursor:pointer;flex-shrink:0" onclick="goBack()">←</div>
+      <div class="browse-title">Browse &amp; Search</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search-input" type="text" placeholder="Search workouts, yoga, brain games…" oninput="onSearch(this.value)">
+      <span class="search-clear" id="search-clear" onclick="clearSearch()">✕</span>
+    </div>
+    <div class="cat-pills" id="cat-pills">
+      <div class="cat-pill active" onclick="filterCat('all',this)">All</div>
+      <div class="cat-pill" onclick="filterCat('workout',this)">💪 Workout</div>
+      <div class="cat-pill" onclick="filterCat('yoga',this)">🧘 Yoga</div>
+      <div class="cat-pill" onclick="filterCat('faceyoga',this)">🧖 Face Yoga</div>
+      <div class="cat-pill" onclick="filterCat('brain',this)">🧠 Brain Game</div>
+      <div class="cat-pill" onclick="filterCat('meditation',this)">🌊 Meditation</div>
+    </div>
+  </div>
+
+  <div class="browse-body" id="browse-body">
+    <!-- injected by JS -->
+  </div>
+
+  <div class="nav">
+    <div class="ni" onclick="goBack()"><span class="ni-icon">🏠</span><span class="ni-label">Home</span></div>
+    <div class="ni"><span class="ni-icon">🧘</span><span class="ni-label">Meditate</span></div>
+    <button class="plus-btn" style="background:rgba(108,92,231,.35)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" width="22" height="22"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="ni"><span class="ni-icon">🥗</span><span class="ni-label">Meals</span></div>
+    <div class="ni"><span class="ni-icon">🎮</span><span class="ni-label">Game</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     S3 CONTENT DETAIL
+══════════════════════════ -->
+<div class="screen" id="s-detail">
+  <div class="detail-hero" id="detail-hero">
+    <div class="detail-back" onclick="goBack()">←</div>
+    <span class="detail-emoji" id="d-emoji">🧘</span>
+    <div class="detail-tag" id="d-tag">Low impact · Yoga</div>
+    <div class="detail-name" id="d-name">Morning Flow Yoga</div>
+  </div>
+  <div style="overflow-y:auto;height:calc(844px - 260px - 108px);scrollbar-width:none">
+    <div class="detail-body">
+      <div class="detail-stats">
+        <div class="ds"><div class="ds-val" id="d-dur">25</div><div class="ds-lbl">Minutes</div></div>
+        <div class="ds"><div class="ds-val" id="d-lvl">Low</div><div class="ds-lbl">Intensity</div></div>
+        <div class="ds"><div class="ds-val" id="d-cal">~120</div><div class="ds-lbl">Calories</div></div>
+      </div>
+      <div class="detail-desc" id="d-desc">A calming yoga flow designed to start your day grounded and strong. No experience needed — fully guided and done in your living room.</div>
+      <div class="detail-steps-title">What you'll do</div>
+      <div class="detail-step"><div class="ds-num">1</div><div class="ds-txt" id="d-s1">Seated warm-up &amp; gentle breathing (5 min)</div></div>
+      <div class="detail-step"><div class="ds-num">2</div><div class="ds-txt" id="d-s2">Standing balance poses with wall support (10 min)</div></div>
+      <div class="detail-step"><div class="ds-num">3</div><div class="ds-txt" id="d-s3">Floor stretches &amp; hip openers (7 min)</div></div>
+      <div class="detail-step"><div class="ds-num">4</div><div class="ds-txt" id="d-s4">Relaxation &amp; mindful breathing (3 min)</div></div>
+    </div>
+  </div>
+  <div class="detail-cta-bar">
+    <button class="detail-cta" id="d-cta" onclick="addToPlan()">+ Add to my week</button>
+    <button class="detail-save" onclick="goBack()">Go back</button>
+  </div>
+</div>
+
+</div><!-- /phone -->
+
+<script>
+/* ════ DATA ════ */
+const content = [
+  {id:0, cat:'workout', name:'Full Body Strength', dur:'30 min', lvl:'Moderate', cal:'~200', tag:'Strength · Workout', emoji:'🏋️', bg:'linear-gradient(135deg,#c9c0f8,#6C5CE7)', desc:'A guided full-body strength session using bodyweight only. Perfect for building muscle and bone density safely.', steps:['Warm-up mobility flow (5 min)','Upper body push & pull (10 min)','Lower body squats & lunges (10 min)','Core & cool-down (5 min)']},
+  {id:1, cat:'workout', name:'Cardio Boost Walk', dur:'35 min', lvl:'Low', cal:'~160', tag:'Cardio · Workout', emoji:'🚶', bg:'linear-gradient(135deg,#fde8d0,#c4622d)', desc:'A guided outdoor walk with gentle pace intervals to get your heart pumping and your mood lifted.', steps:['Easy warm-up stroll (5 min)','Brisk pace intervals ×4 (20 min)','Gentle cool-down walk (10 min)']},
+  {id:2, cat:'workout', name:'Chair Strength', dur:'20 min', lvl:'Low', cal:'~90', tag:'Seated · Workout', emoji:'🪑', bg:'linear-gradient(135deg,#ddeeff,#2a4a7a)', desc:'All exercises are done seated or using a chair for balance — ideal for building functional strength safely.', steps:['Seated arm raises & chest press (7 min)','Chair-assisted squats (6 min)','Core & breathing (7 min)']},
+  {id:3, cat:'yoga', name:'Morning Flow Yoga', dur:'25 min', lvl:'Low', cal:'~120', tag:'Flow · Yoga', emoji:'🧘', bg:'linear-gradient(135deg,#c8dece,#3d6b4f)', desc:'A calming yoga flow to start your day grounded and strong. No experience needed — fully guided.', steps:['Seated warm-up & breathing (5 min)','Standing balance with wall (10 min)','Floor stretches & hip openers (7 min)','Relaxation (3 min)']},
+  {id:4, cat:'yoga', name:'Evening Yin Yoga', dur:'30 min', lvl:'Gentle', cal:'~80', tag:'Yin · Yoga', emoji:'🌙', bg:'linear-gradient(135deg,#d8d0f8,#4a3ab5)', desc:'Slow, long holds that release deep tension in hips, spine and shoulders. Perfect before bed.', steps:['Child\'s pose & forward fold (8 min)','Hip opener sequence (12 min)','Spinal twists (7 min)','Savasana (3 min)']},
+  {id:5, cat:'yoga', name:'Balance & Flexibility', dur:'20 min', lvl:'Low', cal:'~75', tag:'Balance · Yoga', emoji:'🌿', bg:'linear-gradient(135deg,#d4ecd4,#2d7a3f)', desc:'Build balance and improve flexibility with gentle standing and floor poses. Great for any time of day.', steps:['Ankle & knee warm-up (4 min)','Tree pose & warrior sequence (10 min)','Seated stretches (6 min)']},
+  {id:6, cat:'faceyoga', name:'Lift & Glow Routine', dur:'10 min', lvl:'Gentle', cal:'—', tag:'Lift · Face Yoga', emoji:'🧖', bg:'linear-gradient(135deg,#ffd6e8,#FD79A8)', desc:'Tone and lift your facial muscles naturally with this 10-minute guided routine. No equipment needed.', steps:['Forehead & brow release (3 min)','Cheek & jaw sculpting (4 min)','Neck & décolletage (3 min)']},
+  {id:7, cat:'faceyoga', name:'Morning Glow Face', dur:'8 min', lvl:'Gentle', cal:'—', tag:'Morning · Face Yoga', emoji:'✨', bg:'linear-gradient(135deg,#ffe8f4,#f06292)', desc:'Wake up your face with this quick energising routine that brings colour and vitality to your skin.', steps:['Lymphatic drainage tapping (3 min)','Cheek plumping moves (3 min)','Eye & brow lift (2 min)']},
+  {id:8, cat:'brain', name:'Memory Match', dur:'10 min', lvl:'Medium', cal:'—', tag:'Memory · Brain Game', emoji:'🧠', bg:'linear-gradient(135deg,#b8f0dd,#00B894)', desc:'Sharpen your short-term memory with this engaging card-matching challenge that gets progressively harder.', steps:['Warm-up round (2 min)','Memory challenge × 3 levels (6 min)','Daily score review (2 min)']},
+  {id:9, cat:'brain', name:'Word Association', dur:'8 min', lvl:'Easy', cal:'—', tag:'Language · Brain Game', emoji:'📝', bg:'linear-gradient(135deg,#c8f0e4,#00a381)', desc:'Boost verbal fluency and recall speed with this fun word-chain game.', steps:['Quick-fire warm-up (2 min)','Word chains × 3 rounds (4 min)','New words learned today (2 min)']},
+  {id:10, cat:'brain', name:'Focus Numbers', dur:'12 min', lvl:'Hard', cal:'—', tag:'Numbers · Brain Game', emoji:'🔢', bg:'linear-gradient(135deg,#a8ead4,#007a5e)', desc:'Train concentration and working memory with number sequences that challenge your mind.', steps:['Number recall basics (3 min)','Sequence challenges (6 min)','Speed round (3 min)']},
+  {id:11, cat:'meditation', name:'Calm Morning', dur:'15 min', lvl:'Gentle', cal:'—', tag:'Breathwork · Meditation', emoji:'🌊', bg:'linear-gradient(135deg,#cce5ff,#74B9FF)', desc:'Start your day in a calm, centred state with guided breathing and gentle body scan.', steps:['Settling breath (3 min)','Body scan awareness (7 min)','Intention setting (5 min)']},
+  {id:12, cat:'meditation', name:'Sleep & Release', dur:'20 min', lvl:'Gentle', cal:'—', tag:'Sleep · Meditation', emoji:'🌙', bg:'linear-gradient(135deg,#d4d0f8,#6C5CE7)', desc:'Release the day and drift into restful sleep with this soothing guided meditation.', steps:['Breath slow-down (4 min)','Progressive relaxation (10 min)','Sleep visualisation (6 min)']},
+  {id:13, cat:'meditation', name:'Abundance Mindset', dur:'12 min', lvl:'Gentle', cal:'—', tag:'Mindset · Meditation', emoji:'✨', bg:'linear-gradient(135deg,#fff0cc,#f5b800)', desc:'Rewire your thinking toward gratitude and abundance with this uplifting guided session.', steps:['Grounding breath (3 min)','Gratitude visualisation (6 min)','Affirmations close (3 min)']},
+];
+
+const dayData = [
+  {label:'Monday · June 12',done:true, items:[{cat:'workout',name:'Morning Workout',meta:'🌅 30 min',icon:'🏋️',bg:'#EEEAFD',col:'var(--c-workout)',done:true},{cat:'meditation',name:'Evening Meditation',meta:'🌙 20 min',icon:'🌊',bg:'#EEF5FF',col:'var(--c-meditation)',done:true}]},
+  {label:'Tuesday · June 13',done:true, items:[{cat:'yoga',name:'Yoga Flow',meta:'🌅 25 min',icon:'🧘',bg:'#FEF2EE',col:'var(--c-yoga)',done:true}]},
+  {label:'Wednesday · Today',done:false, items:[{cat:'workout',name:'Morning Workout',meta:'🌅 30 min',icon:'🏋️',bg:'#EEEAFD',col:'var(--c-workout)',done:true},{cat:'faceyoga',name:'Face Yoga',meta:'☀️ 15 min',icon:'🧖',bg:'#FFF0F8',col:'var(--c-faceyoga)',done:false},{cat:'brain',name:'Brain Game',meta:'🌙 10 min',icon:'🧠',bg:'#E8FBF7',col:'var(--c-brain)',done:false}]},
+  {label:'Thursday · June 15',done:false, items:[{cat:'yoga',name:'Yoga for Balance',meta:'🌅 30 min',icon:'🧘',bg:'#FEF2EE',col:'var(--c-yoga)',done:false},{cat:'meditation',name:'Meditation',meta:'🌙 15 min',icon:'🌊',bg:'#EEF5FF',col:'var(--c-meditation)',done:false}]},
+  {label:'Friday · June 16',done:false, items:[{cat:'workout',name:'Full Body Workout',meta:'🌅 40 min',icon:'🏋️',bg:'#EEEAFD',col:'var(--c-workout)',done:false}]},
+  {label:'Saturday · June 17',done:false, items:[]},
+  {label:'Sunday · June 18',done:false, items:[{cat:'brain',name:'Brain Games',meta:'☀️ 15 min',icon:'🧠',bg:'#E8FBF7',col:'var(--c-brain)',done:false},{cat:'faceyoga',name:'Face Yoga',meta:'🌙 10 min',icon:'🧖',bg:'#FFF0F8',col:'var(--c-faceyoga)',done:false}]},
+];
+
+/* ════ NAV ════ */
+let history = [];
+let current = 's-dash';
+let currentDay = 2;
+let activeCat = 'all';
+let searchQ = '';
+let browseOrigin = 's-plan'; // which screen browse was opened from
+let pendingAddDay = 2;
+
+function goTo(id, dir='right') {
+  if (id === current) return;
+  const from = document.getElementById(current);
+  const to   = document.getElementById(id);
+  from.classList.add('out');
+  setTimeout(()=>{ from.classList.remove('active','out'); },280);
+  to.style.transform = dir==='right' ? 'translateX(28px)' : 'translateX(-28px)';
+  to.classList.add('active');
+  history.push(current);
+  current = id;
+  // status bar colour
+  document.getElementById('sb').className = 'sb ' + (['s-dash'].includes(id)?'light':'dark');
+  // on-enter hooks
+  if (id==='s-plan') renderPlanDay(currentDay);
+  if (id==='s-browse') renderBrowse();
+  setTimeout(()=>{ document.getElementById(id).scrollTop=0; },50);
+}
+
+function goBack() {
+  if (!history.length) return;
+  const prev = history.pop();
+  const from = document.getElementById(current);
+  const to   = document.getElementById(prev);
+  from.classList.add('out');
+  setTimeout(()=>{ from.classList.remove('active','out'); },280);
+  to.style.transform = 'translateX(-28px)';
+  to.classList.add('active');
+  current = prev;
+  document.getElementById('sb').className = 'sb ' + (['s-dash'].includes(prev)?'light':'dark');
+}
+
+/* ════ PLAN DAY ════ */
+function switchDay(idx, el) {
+  document.querySelectorAll('#ws-days .wd').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  currentDay = idx;
+  renderPlanDay(idx);
+  document.getElementById('plan-body').scrollTop = 0;
+}
+
+function renderPlanDay(idx) {
+  const d = dayData[idx];
+  let html = `<div class="day-label">${d.label}</div>`;
+
+  if (d.items.length===0) {
+    html += `<div class="rest-tile"><div style="font-size:24px;margin-bottom:6px">😴</div><div style="font-size:13px;font-weight:600;color:var(--ink-3)">Rest day — recovery is part of the plan</div></div>`;
+  } else {
+    d.items.forEach((item,i)=>{
+      html += `<div class="act-row" style="border-left-color:${item.col}" id="ar-${idx}-${i}">
+        <div class="act-icon" style="background:${item.bg}">${item.icon}</div>
+        <div class="act-info">
+          <div class="act-name">${item.name}</div>
+          <div class="act-meta">${item.meta}</div>
+        </div>
+        ${item.done
+          ? `<div class="act-done">✓ Done</div>`
+          : `<button class="act-start" onclick="markDone(${idx},${i},this)">${idx===2?'Start →':'Plan'}</button>
+             <button class="act-del" onclick="removeAct(${idx},${i})">✕</button>`
+        }
+      </div>`;
+    });
+  }
+
+  html += `<div class="add-act-btn" onclick="openBrowse(${idx})">+ Add activity</div>`;
+
+  // week bar chart
+  html += `<div class="week-bars">
+    <div class="wb-title">Week at a glance</div>
+    <div class="wb-chart">
+      <div class="wb-col"><div class="wb-bar done" style="height:65%"></div><div class="wb-dl">M</div></div>
+      <div class="wb-col"><div class="wb-bar done" style="height:38%"></div><div class="wb-dl">T</div></div>
+      <div class="wb-col today"><div class="wb-bar today" style="height:88%"></div><div class="wb-dl">W</div></div>
+      <div class="wb-col"><div class="wb-bar" style="height:52%"></div><div class="wb-dl">T</div></div>
+      <div class="wb-col"><div class="wb-bar" style="height:32%"></div><div class="wb-dl">F</div></div>
+      <div class="wb-col"><div class="wb-bar" style="height:8%"></div><div class="wb-dl">S</div></div>
+      <div class="wb-col"><div class="wb-bar" style="height:46%"></div><div class="wb-dl">S</div></div>
+    </div>
+    <div class="wb-stats">
+      <div class="wb-stat"><div class="wb-sv">12</div><div class="wb-sl">Activities</div></div>
+      <div class="wb-stat"><div class="wb-sv">3h 45m</div><div class="wb-sl">Planned</div></div>
+      <div class="wb-stat"><div class="wb-sv">5</div><div class="wb-sl">Active days</div></div>
+    </div>
+  </div>`;
+
+  document.getElementById('plan-body').innerHTML = html;
+}
+
+function markDone(dayIdx, itemIdx, btn) {
+  dayData[dayIdx].items[itemIdx].done = true;
+  const row = btn.closest('.act-row');
+  btn.nextElementSibling && btn.nextElementSibling.remove();
+  btn.replaceWith(Object.assign(document.createElement('div'),{className:'act-done',textContent:'✓ Done'}));
+  showToast('🎉 Activity started!');
+}
+
+function removeAct(dayIdx, itemIdx) {
+  dayData[dayIdx].items.splice(itemIdx,1);
+  renderPlanDay(dayIdx);
+  showToast('Removed from plan');
+}
+
+function openBrowse(dayIdx) {
+  pendingAddDay = dayIdx;
+  browseOrigin = 's-plan';
+  activeCat = 'all';
+  searchQ = '';
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-clear').style.display = 'none';
+  document.querySelectorAll('.cat-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
+  goTo('s-browse','right');
+}
+
+/* ════ BROWSE & SEARCH ════ */
+function renderBrowse() {
+  const body = document.getElementById('browse-body');
+  const q = searchQ.toLowerCase().trim();
+  const filtered = content.filter(c=>{
+    const matchCat = activeCat==='all' || c.cat===activeCat;
+    const matchQ   = !q || c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (q) {
+    // list view when searching
+    if (filtered.length===0) {
+      body.innerHTML = `<div class="search-empty"><div class="se-icon">🔍</div><div class="se-title">No results for "${searchQ}"</div><div class="se-sub">Try a different word or browse the categories above</div></div>`;
+      return;
+    }
+    body.innerHTML = filtered.map(c=>`
+      <div class="list-card" onclick="openDetail(${c.id})">
+        <div class="list-icon" style="background:${catBg(c.cat)}">${c.emoji}</div>
+        <div class="list-info">
+          <div class="list-name">${c.name}</div>
+          <div class="list-meta">${c.dur} · ${c.tag.split('·')[0].trim()}</div>
+        </div>
+        <button class="list-add" onclick="event.stopPropagation();quickAdd(${c.id})">+ Add</button>
+      </div>`).join('');
+    return;
+  }
+
+  // category grid view
+  const cats = activeCat==='all'
+    ? [{key:'workout',label:'Workout',icon:'💪'},{key:'yoga',label:'Yoga',icon:'🧘'},{key:'faceyoga',label:'Face Yoga',icon:'🧖'},{key:'brain',label:'Brain Game',icon:'🧠'},{key:'meditation',label:'Meditation',icon:'🌊'}]
+    : [{key:activeCat, label:catLabel(activeCat), icon:catIcon(activeCat)}];
+
+  body.innerHTML = cats.map(cat=>{
+    const items = filtered.filter(c=>c.cat===cat.key);
+    if (!items.length) return '';
+    return `<div class="cat-sec-header">
+        <div class="cat-sec-title"><span class="cat-sec-icon">${cat.icon}</span>${cat.label}<span class="cat-sec-count">${items.length}</span></div>
+        <span class="cat-sec-all">See all</span>
+      </div>
+      <div class="content-row">
+        ${items.map(c=>`
+          <div class="c-card" onclick="openDetail(${c.id})">
+            <div class="c-card-thumb" style="background:${c.bg}">
+              <span class="c-card-emoji">${c.emoji}</span>
+              <span class="c-card-badge" style="background:rgba(0,0,0,.35)">${c.dur}</span>
+            </div>
+            <div class="c-card-body">
+              <div class="c-card-name">${c.name}</div>
+              <div class="c-card-meta">${c.lvl} · ${c.dur}</div>
+              <button class="c-card-add" onclick="event.stopPropagation();quickAdd(${c.id})">+ Add to plan</button>
+            </div>
+          </div>`).join('')}
+      </div>`;
+  }).join('');
+}
+
+function catBg(cat){
+  return {workout:'#EEEAFD',yoga:'#FEF2EE',faceyoga:'#FFF0F8',brain:'#E8FBF7',meditation:'#EEF5FF'}[cat]||'#eee';
+}
+function catLabel(cat){return {workout:'Workout',yoga:'Yoga',faceyoga:'Face Yoga',brain:'Brain Game',meditation:'Meditation'}[cat]||cat}
+function catIcon(cat){return {workout:'💪',yoga:'🧘',faceyoga:'🧖',brain:'🧠',meditation:'🌊'}[cat]||'⭐'}
+
+function filterCat(cat, el) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderBrowse();
+}
+
+function onSearch(val) {
+  searchQ = val;
+  document.getElementById('search-clear').style.display = val ? 'block' : 'none';
+  renderBrowse();
+}
+
+function clearSearch() {
+  searchQ = '';
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-clear').style.display = 'none';
+  renderBrowse();
+}
+
+function quickAdd(id) {
+  const item = content[id];
+  const icons={workout:'🏋️',yoga:'🧘',faceyoga:'🧖',brain:'🧠',meditation:'🌊'};
+  const bgs={workout:'#EEEAFD',yoga:'#FEF2EE',faceyoga:'#FFF0F8',brain:'#E8FBF7',meditation:'#EEF5FF'};
+  const cols={workout:'var(--c-workout)',yoga:'var(--c-yoga)',faceyoga:'var(--c-faceyoga)',brain:'var(--c-brain)',meditation:'var(--c-meditation)'};
+  dayData[pendingAddDay].items.push({cat:item.cat,name:item.name,meta:'☀️ '+item.dur,icon:icons[item.cat]||'⭐',bg:bgs[item.cat]||'#eee',col:cols[item.cat]||'var(--brand)',done:false});
+  showToast('✓ Added to '+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][pendingAddDay]+'\'s plan');
+}
+
+/* ════ DETAIL ════ */
+function openDetail(id) {
+  const c = content[id];
+  document.getElementById('d-emoji').textContent = c.emoji;
+  document.getElementById('d-tag').textContent = c.tag;
+  document.getElementById('d-name').textContent = c.name;
+  document.getElementById('d-dur').textContent = c.dur.replace(' min','');
+  document.getElementById('d-lvl').textContent = c.lvl;
+  document.getElementById('d-cal').textContent = c.cal;
+  document.getElementById('d-desc').textContent = c.desc;
+  document.getElementById('detail-hero').style.background = c.bg;
+  document.getElementById('d-cta').dataset.id = id;
+  const steps = c.steps;
+  for(let i=1;i<=4;i++){
+    const el = document.getElementById('d-s'+i);
+    if(el){ el.textContent = steps[i-1]||''; el.closest('.detail-step').style.display = steps[i-1]?'flex':'none'; }
+  }
+  goTo('s-detail','right');
+}
+
+function addToPlan() {
+  const id = parseInt(document.getElementById('d-cta').dataset.id||'0');
+  quickAdd(id);
+  goBack();
+}
+
+/* ════ TOAST ════ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* init */
+document.getElementById('sb').className='sb light';
+</script>
+</body>
+</html>
